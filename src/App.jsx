@@ -8,6 +8,7 @@ import Education from "./sections/Education";
 import Achievements from "./sections/Achievement";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
+import GitHubActivity from "./sections/GitHubActivity";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <GitHubActivity />
         <Experience />
         <Education />
         <Achievements />
