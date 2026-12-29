@@ -1,8 +1,10 @@
 import { Award, ExternalLink } from "lucide-react";
 import { certificates } from "../data/certificates";
+import Reveal from "../components/Reveal";
 
 export default function Achievements() {
   return (
+    <Reveal delay={0.1}>
     <section id="achievements" className="py-24 px-6 bg-[#0c0c0c]">
       <div className="max-w-6xl mx-auto">
 
@@ -68,5 +70,6 @@ export default function Achievements() {
         </div>
       </div>
     </section>
+    </Reveal>
   );
 }

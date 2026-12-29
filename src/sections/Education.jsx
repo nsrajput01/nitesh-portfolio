@@ -1,5 +1,5 @@
 import { GraduationCap, BookOpen, Award } from "lucide-react";
-
+import Reveal from "../components/Reveal";
 function Education() {
 
   const education = [
@@ -17,6 +17,7 @@ function Education() {
   ];
 
   return (
+    <Reveal delay={0.1}>
     <section id="education" className="py-28 px-6">
 
       <div className="max-w-7xl mx-auto">
@@ -117,6 +118,7 @@ function Education() {
       </div>
 
     </section>
+    </Reveal>
   );
 }
 

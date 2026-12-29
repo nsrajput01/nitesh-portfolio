@@ -3,9 +3,11 @@ import {
   FaGithub,
   FaLinkedin
 } from "react-icons/fa";
+import Reveal from "../components/Reveal";
 
 export default function Contact() {
   return (
+    <Reveal delay={0.1}>
     <section id="contact" className="py-24 px-6 bg-[#080808]">
       <div className="max-w-6xl mx-auto">
 
@@ -92,5 +94,6 @@ export default function Contact() {
         </div>
       </div>
     </section>
+    </Reveal>
   );
 }

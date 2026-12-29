@@ -1,7 +1,8 @@
 import { FaGithub } from "react-icons/fa";
-
+import Reveal from "../components/Reveal";
 export default function GitHubActivity() {
   return (
+    <Reveal delay={0.1}>
     <section id="github" className="py-24 px-6 bg-[#0c0c0c]">
 
       <div className="max-w-6xl mx-auto">
@@ -62,5 +63,6 @@ export default function GitHubActivity() {
         </div>
       </div>
     </section>
+    </Reveal>
   );
 }

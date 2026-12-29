@@ -154,7 +154,7 @@ function Projects() {
                       className="flex items-center gap-2 text-sm text-gray-400 hover:text-purple-400"
                     >
                       <ExternalLink size={17} />
-                      Live Demo
+                      Demo
                     </a>
                   ) : (
                     <span className="flex items-center gap-2 text-sm text-gray-600">

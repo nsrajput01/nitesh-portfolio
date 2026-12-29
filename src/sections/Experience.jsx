@@ -5,7 +5,7 @@ import {
   Code2,
   ArrowUpRight
 } from "lucide-react";
-
+import Reveal from "../components/Reveal";
 function Experience() {
 
   const experiences = [
@@ -40,6 +40,7 @@ function Experience() {
   ];
 
   return (
+    <Reveal delay={0.1}>
     <section id="experience" className="py-28 px-6">
 
       <div className="max-w-7xl mx-auto">
@@ -127,6 +128,7 @@ function Experience() {
       </div>
 
     </section>
+    </Reveal>
   );
 }
 

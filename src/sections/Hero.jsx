@@ -98,12 +98,12 @@ function Hero() {
         {/* Right Profile Image */}
         <div className="flex justify-center">
           <div className="relative w-72 h-72 md:w-96 md:h-96">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-purple-600 to-blue-500 blur-md opacity-60"></div>
+            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-purple-600 to-blue-500 blur-md opacity-30"></div>
 
             <img
-              src="/profile.png"
+              src="/profile.jpg"
               alt="Nitesh Singh"
-              className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 object-cover rounded-full mx-auto"
+              className="w-64 h-64 sm:w-96 sm:h-96 md:w-96 md:h-96 object-cover rounded-full mx-auto"
             />
           </div>
         </div>
