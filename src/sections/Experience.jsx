@@ -10,13 +10,14 @@ function Experience() {
 
   const experiences = [
     {
-      role: "Community Volunteer",
+      role: "Community Co-lead",
       organization: "Hustler Hive",
       period: "2026 – Present",
       description:
-        "Contributing to developer community activities, event coordination, creative initiatives and technical collaboration.",
+        "Contributing to developer community activities, event co-lead, creative initiatives and technical collaboration.",
       responsibilities: [
         "Supporting community events and meetups",
+        "Event planning and coordination",
         "Creating presentations and promotional materials",
         "Contributing to technical and creative activities",
         "Collaborating with community members"
