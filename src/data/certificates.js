@@ -1,18 +1,22 @@
-export const certificates = [
+const certificates = [
   {
-    id: 1,
     title: "Python Programming",
-    organization: "Issuing Organization",
+    issuer: "Certificate Issuer",
     date: "2026",
-    image: "/certificates/python-certificate.png",
-    link: "/certificates/python-certificate.png",
+    file: "/certificates/resume.pdf",
   },
   {
-    id: 2,
-    title: "Artificial Intelligence",
-    organization: "Issuing Organization",
+    title: "Web Development",
+    issuer: "Certificate Issuer",
     date: "2026",
-    image: "/certificates/ai-certificate.png",
-    link: "/certificates/ai-certificate.png",
+    file: "/certificates/web-development.pdf",
+  },
+  {
+    title: "Hackathon Participation",
+    issuer: "Event Organizer",
+    date: "2026",
+    file: "/certificates/hackathon-certificate.png",
   },
 ];
+
+export default certificates;

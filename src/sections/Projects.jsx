@@ -1,182 +1,116 @@
-import { useState } from "react";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { projects } from "../data/projects";
+
+import { Link } from "react-router-dom";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import Reveal from "../components/Reveal";
+import { projects } from "../data/projects";
 
 function Projects() {
-
-  const categories = [
-    "All",
-    "Software Development",
-    "AI & ML",
-    "Web Development",
-    "IoT",
-  ];
-
-  const [activeCategory, setActiveCategory] = useState("All");
-
-  const filteredProjects =
-    activeCategory === "All"
-      ? projects
-      : projects.filter(
-          (project) => project.category === activeCategory
-        );
+  const featuredProjects = projects.slice(0, 2);
 
   return (
-    <Reveal>
-    <section id="projects" className="py-28 px-6">
+    <section
+      id="projects"
+      className="relative overflow-hidden px-6 py-24 md:py-32"
+    >
+      <div className="mx-auto max-w-6xl">
 
-      <div className="max-w-7xl mx-auto">
+        <Reveal>
+          <div className="mb-14 text-center">
+            <span className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-400">
+              My Work
+            </span>
 
-        {/* Heading */}
-        <div className="text-center mb-14">
+            <h2 className="mt-4 text-4xl font-bold text-white md:text-5xl">
+              Featured <span className="text-violet-400">Projects</span>
+            </h2>
 
-          <p className="text-purple-400 uppercase tracking-widest text-sm font-semibold">
-            My recent work
-          </p>
+            <p className="mx-auto mt-5 max-w-xl text-gray-400">
+              A selection of projects showcasing my development journey,
+              technical skills and creativity.
+            </p>
+          </div>
+        </Reveal>
 
-          <h2 className="text-4xl md:text-5xl font-bold mt-4">
-            Featured <span className="text-purple-500">Projects</span>
-          </h2>
+        {/* Only two projects */}
+        <div className="grid gap-8 md:grid-cols-2">
+          {featuredProjects.map((project, index) => (
+            <Reveal key={project.title} delay={index * 0.15}>
+              <div className="group h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition duration-500 hover:-translate-y-2 hover:border-violet-500/40">
 
-          <p className="text-gray-400 mt-5 max-w-2xl mx-auto">
-            A collection of projects where I experiment with technologies,
-            solve problems and turn ideas into working applications.
-          </p>
-
-          <div className="w-20 h-1 bg-purple-600 mx-auto mt-6 rounded-full"></div>
-
-        </div>
-
-        {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-
-          {categories.map((category) => (
-
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-5 py-2.5 rounded-full text-sm transition ${
-                activeCategory === category
-                  ? "bg-purple-600 text-white"
-                  : "bg-white/5 text-gray-400 border border-white/10 hover:border-purple-500"
-              }`}
-            >
-              {category}
-            </button>
-
-          ))}
-
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-
-          {filteredProjects.map((project) => (
-
-            <div
-              key={project.id}
-              className="group bg-[#111111] border border-white/10 rounded-2xl overflow-hidden hover:border-purple-500/50 hover:-translate-y-2 transition duration-300"
-            >
-
-              {/* Project Preview */}
-              <div className="h-48 bg-gradient-to-br from-purple-900/50 via-[#171717] to-blue-900/40 flex items-center justify-center relative">
-
-                <span className="text-5xl font-bold text-white/10">
-                  0{project.id}
-                </span>
-
-                {project.featured && (
-                  <span className="absolute top-4 left-4 text-xs bg-purple-600 px-3 py-1 rounded-full">
-                    Featured
+                <div className="flex h-48 items-center justify-center bg-gradient-to-br from-violet-600/20 via-purple-500/10 to-cyan-500/10">
+                  <span className="text-5xl font-bold text-white/20">
+                    0{index + 1}
                   </span>
-                )}
-
-              </div>
-
-              {/* Project Information */}
-              <div className="p-6">
-
-                <p className="text-purple-400 text-xs uppercase tracking-wider mb-3">
-                  {project.category}
-                </p>
-
-                <h3 className="text-xl font-bold mb-3 group-hover:text-purple-400 transition">
-                  {project.title}
-                </h3>
-
-                <p className="text-gray-400 text-sm leading-7 min-h-20">
-                  {project.description}
-                </p>
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mt-5">
-
-                  {project.technologies.map((tech) => (
-
-                    <span
-                      key={tech}
-                      className="text-xs px-3 py-1.5 rounded-lg bg-white/5 text-gray-300 border border-white/10"
-                    >
-                      {tech}
-                    </span>
-
-                  ))}
-
                 </div>
 
-                {/* Links */}
-                <div className="flex gap-5 mt-7 pt-5 border-t border-white/10">
+                <div className="p-7">
+                  <h3 className="text-2xl font-bold text-white">
+                    {project.title}
+                  </h3>
 
-                  {project.github ? (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 text-sm text-gray-400 hover:text-purple-400"
-                    >
-                      <FaGithub size={17} />
-                      GitHub
-                    </a>
-                  ) : (
-                    <span className="flex items-center gap-2 text-sm text-gray-600">
-                      <FaGithub size={17} />
-                      Repository pending
-                    </span>
-                  )}
+                  <p className="mt-4 leading-7 text-gray-400">
+                    {project.description}
+                  </p>
 
-                  {project.demo ? (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 text-sm text-gray-400 hover:text-purple-400"
-                    >
-                      <ExternalLink size={17} />
-                      Demo
-                    </a>
-                  ) : (
-                    <span className="flex items-center gap-2 text-sm text-gray-600">
-                      <ArrowUpRight size={17} />
-                      Demo pending
-                    </span>
-                  )}
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {project.technologies?.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1 text-xs text-violet-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
 
+                  <div className="mt-7 flex gap-5">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-gray-300 transition hover:text-violet-400"
+                      >
+                        <FaGithub size={17} />
+                        GitHub
+                      </a>
+                    )}
+
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-gray-300 transition hover:text-violet-400"
+                      >
+                        <ExternalLink size={17} />
+                        Live Demo
+                      </a>
+                    )}
+                  </div>
                 </div>
 
               </div>
-
-            </div>
-
+            </Reveal>
           ))}
-
         </div>
+
+        {/* View All Projects */}
+        <Reveal delay={0.3}>
+          <div className="mt-14 text-center">
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-3 rounded-xl border border-violet-500/40 bg-violet-600/10 px-8 py-4 font-semibold text-white transition hover:bg-violet-600 hover:shadow-lg hover:shadow-violet-500/20"
+            >
+              View All Projects
+              <ArrowRight size={19} />
+            </Link>
+          </div>
+        </Reveal>
 
       </div>
-
     </section>
-    </Reveal>
   );
 }
 

@@ -1,81 +1,83 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { ArrowUp } from "lucide-react";
-
-export default function Footer() {
+import { ArrowUp, Heart } from "lucide-react";
+import {
+  FaGithub,
+  FaLinkedin
+} from "react-icons/fa";
+function Footer() {
   return (
-    <footer className="bg-[#0c0c0c] border-t border-white/10 px-6 py-10">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-black/20 px-6 py-10">
+      <div className="mx-auto max-w-6xl">
 
-      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          {/* Logo */}
+          <a href="#home" className="text-2xl font-bold text-white">
+            Nitesh<span className="text-violet-400">.</span>
+          </a>
 
-          <div>
-            <h2 className="text-2xl font-bold">
-              Nitesh<span className="text-blue-400">.</span>
-            </h2>
-
-            <p className="text-gray-400 text-sm mt-2">
-              Building ideas into reality through technology.
-            </p>
+          {/* Navigation */}
+          <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+            {["About", "Projects", "Experience", "Contact"].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="transition hover:text-violet-400"
+              >
+                {item}
+              </a>
+            ))}
           </div>
 
-          <div className="flex gap-6 text-gray-400">
-            <a href="#home" className="hover:text-blue-400 transition">
-              Home
-            </a>
-
-            <a href="#about" className="hover:text-blue-400 transition">
-              About
-            </a>
-
-            <a href="#projects" className="hover:text-blue-400 transition">
-              Projects
-            </a>
-
-            <a href="#contact" className="hover:text-blue-400 transition">
-              Contact
-            </a>
-          </div>
-
-          <div className="flex gap-5">
+          {/* Social Links */}
+          <div className="flex items-center gap-5 text-gray-400">
             <a
               href="https://github.com/nsrajput01"
               target="_blank"
-              rel="noreferrer"
-              className="text-gray-400 hover:text-blue-400 transition"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="transition hover:-translate-y-1 hover:text-violet-400"
             >
               <FaGithub size={22} />
             </a>
 
             <a
-              href="https://www.linkedin.com/in/nitesh-singh-a64291429"
+              href="https://www.linkedin.com/in/nitesh-singh-a64291429/"
               target="_blank"
-              rel="noreferrer"
-              className="text-gray-400 hover:text-blue-400 transition"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="transition hover:-translate-y-1 hover:text-violet-400"
             >
               <FaLinkedin size={22} />
             </a>
           </div>
-
         </div>
 
-        <div className="border-t border-white/10 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="my-8 h-px bg-white/10" />
 
-          <p className="text-gray-500 text-sm">
+        {/* Copyright */}
+        <div className="flex flex-col items-center justify-between gap-4 text-center text-sm text-gray-500 md:flex-row">
+          <p>
             © {new Date().getFullYear()} Nitesh Singh. All rights reserved.
+          </p>
+
+          <p className="flex items-center gap-2">
+            Crafted with
+            <Heart size={15} className="fill-violet-400 text-violet-400" />
+            by Nitesh
           </p>
 
           <a
             href="#home"
-            className="flex items-center gap-2 text-gray-400 hover:text-blue-400 transition text-sm"
+            className="flex items-center gap-2 transition hover:text-violet-400"
           >
-            Back to Top
+            Back to top
             <ArrowUp size={16} />
           </a>
-
         </div>
 
       </div>
     </footer>
   );
 }
+
+export default Footer;

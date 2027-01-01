@@ -1,99 +1,126 @@
-import { Mail, MapPin, Send } from "lucide-react";
+import { Mail, MapPin, ArrowUpRight, Send } from "lucide-react";
 import {
   FaGithub,
   FaLinkedin
 } from "react-icons/fa";
 import Reveal from "../components/Reveal";
 
-export default function Contact() {
+function Contact() {
+  const contactLinks = [
+    {
+      icon: FaGithub,
+      title: "GitHub",
+      value: "nsrajput01",
+      link: "https://github.com/nsrajput01",
+    },
+    {
+      icon: FaLinkedin,
+      title: "LinkedIn",
+      value: "Connect with me",
+      link: "https://www.linkedin.com/in/nitesh-singh-a64291429/",
+    },
+    {
+      icon: Mail,
+      title: "Email",
+      value: "Send me an email",
+      link: "mailto:YOUR_EMAIL@gmail.com",
+    },
+  ];
+
   return (
-    <Reveal delay={0.1}>
-    <section id="contact" className="py-24 px-6 bg-[#080808]">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="contact"
+      className="relative overflow-hidden px-6 py-24 md:py-32"
+    >
+      <div className="absolute bottom-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-violet-600/10 blur-[120px]" />
 
-        <div className="text-center mb-14">
-          <p className="text-blue-400 uppercase tracking-widest text-sm mb-3">
-            Get In Touch
-          </p>
+      <div className="relative mx-auto max-w-5xl">
 
-          <h2 className="text-4xl md:text-5xl font-bold">
-            Let's <span className="text-blue-400">Connect</span>
-          </h2>
+        <Reveal>
+          <div className="mb-14 text-center">
+            <span className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-400">
+              Get In Touch
+            </span>
 
-          <p className="text-gray-400 mt-4 max-w-xl mx-auto">
-            Have a project idea, collaboration opportunity, or just want to
-            connect? Feel free to reach out.
-          </p>
-        </div>
+            <h2 className="mt-4 text-4xl font-bold text-white md:text-5xl">
+              Let's Work <span className="text-violet-400">Together</span>
+            </h2>
 
-        <div className="grid md:grid-cols-2 gap-12">
+            <p className="mx-auto mt-5 max-w-xl leading-7 text-gray-400">
+              Have an idea, opportunity or project in mind?
+              I'd love to connect, collaborate and build something meaningful.
+            </p>
+          </div>
+        </Reveal>
 
-          <div className="space-y-7">
+        <Reveal delay={0.15}>
+          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 md:p-12">
 
-            <div>
-              <h3 className="text-2xl font-semibold mb-3">
-                Let's work together
+            <div className="mb-10 text-center">
+              <h3 className="text-2xl font-bold text-white">
+                Let's start a conversation.
               </h3>
 
-              <p className="text-gray-400 leading-7">
-                I'm always interested in exploring new technologies,
-                building meaningful projects, and collaborating with
-                passionate people.
+              <p className="mt-3 text-gray-400">
+                Feel free to reach out through any of these platforms.
               </p>
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-blue-500/10 rounded-xl">
-                <Mail className="text-blue-400" />
-              </div>
-              <div>
-                <p className="text-gray-400 text-sm">Email</p>
-                <p className="text-white">niteshsingh3508@gmail.com</p>
-              </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {contactLinks.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <a
+                    key={item.title}
+                    href={item.link}
+                    target={item.title === "Email" ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    className="group rounded-2xl border border-white/10 bg-black/20 p-6 transition duration-300 hover:-translate-y-2 hover:border-violet-500/40"
+                  >
+                    <div className="mb-5 flex items-center justify-between">
+                      <div className="rounded-xl bg-violet-500/10 p-3 text-violet-400">
+                        <Icon size={23} />
+                      </div>
+
+                      <ArrowUpRight
+                        size={20}
+                        className="text-gray-500 transition group-hover:text-violet-400"
+                      />
+                    </div>
+
+                    <h4 className="font-semibold text-white">
+                      {item.title}
+                    </h4>
+
+                    <p className="mt-2 text-sm text-gray-400">
+                      {item.value}
+                    </p>
+                  </a>
+                );
+              })}
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-blue-500/10 rounded-xl">
-                <MapPin className="text-blue-400" />
-              </div>
-              <div>
-                <p className="text-gray-400 text-sm">Location</p>
-                <p className="text-white">Nashik, Maharashtra, India</p>
-              </div>
+            <div className="mt-8 flex items-center justify-center gap-2 text-sm text-gray-400">
+              <MapPin size={17} className="text-violet-400" />
+              Nashik, Maharashtra, India
             </div>
 
-            <div className="flex gap-5 pt-3">
-              <a href="https://github.com/nsrajput01" target="_blank" rel="noreferrer">
-                <FaGithub className="hover:text-blue-400 transition" size={25} />
-              </a>
-
-              <a href="https://www.linkedin.com/in/nitesh-singh-a64291429" target="_blank" rel="noreferrer">
-                <FaLinkedin className="hover:text-blue-400 transition" size={25} />
+            <div className="mt-10 text-center">
+              <a
+                href="mailto:YOUR_EMAIL@gmail.com"
+                className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-7 py-4 font-semibold text-white transition hover:bg-violet-500"
+              >
+                <Send size={18} />
+                Say Hello
               </a>
             </div>
 
           </div>
-
-          <div className="border border-white/10 rounded-2xl p-8 bg-white/[0.03]">
-
-            <h3 className="text-xl font-semibold mb-6">
-              Send me an email
-            </h3>
-
-            <a
-              href="mailto:niteshsingh3508@gmail.com"
-              className="w-full py-4 rounded-xl bg-blue-500 hover:bg-blue-600
-              text-white font-semibold flex items-center justify-center gap-2 transition"
-            >
-              Contact Me
-              <Send size={18} />
-            </a>
-
-          </div>
-
-        </div>
+        </Reveal>
       </div>
     </section>
-    </Reveal>
   );
 }
+
+export default Contact;

@@ -1,75 +1,108 @@
-import { Award, ExternalLink } from "lucide-react";
-import { certificates } from "../data/certificates";
+import { Award, ExternalLink, FileText } from "lucide-react";
 import Reveal from "../components/Reveal";
+import certificates from "../data/certificates";
 
-export default function Achievements() {
+function Achievement() {
   return (
-    <Reveal delay={0.1}>
-    <section id="achievements" className="py-24 px-6 bg-[#0c0c0c]">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="achievements"
+      className="relative overflow-hidden px-6 py-24 md:py-32"
+    >
+      <div className="absolute right-0 top-20 h-72 w-72 rounded-full bg-violet-600/10 blur-[120px]" />
 
-        <div className="mb-12">
-          <p className="text-blue-400 uppercase tracking-widest text-sm mb-3">
-            My Accomplishments
-          </p>
+      <div className="relative mx-auto max-w-6xl">
 
-          <h2 className="text-4xl md:text-5xl font-bold">
-            Certificates & <span className="text-blue-400">Achievements</span>
-          </h2>
+        <Reveal>
+          <div className="mb-16 text-center">
+            <span className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-400">
+              Milestones & Recognition
+            </span>
 
-          <p className="text-gray-400 mt-4">
-            Certifications and milestones from my learning journey.
-          </p>
-        </div>
+            <h2 className="mt-4 text-4xl font-bold text-white md:text-5xl">
+              My <span className="text-violet-400">Achievements</span>
+            </h2>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            <p className="mx-auto mt-5 max-w-xl text-gray-400">
+              Certifications and milestones from my learning journey.
+            </p>
+          </div>
+        </Reveal>
 
-          {certificates.map((certificate) => (
-            <div
-              key={certificate.id}
-              className="bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden hover:border-blue-400/50 transition"
-            >
+        {certificates.length > 0 ? (
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
 
-              <img
-                src={certificate.image}
-                alt={certificate.title}
-                className="w-full h-52 object-contain bg-white p-3"
-              />
+            {certificates.map((certificate, index) => (
+              <Reveal key={certificate.title} delay={index * 0.1}>
+                <div className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-2 hover:border-violet-500/40">
 
-              <div className="p-6">
+                  <div className="flex h-52 items-center justify-center overflow-hidden bg-white/[0.04]">
 
-                <div className="flex items-center gap-2 mb-3">
-                  <Award className="text-blue-400" size={20} />
-                  <span className="text-gray-400 text-sm">
-                    {certificate.date}
-                  </span>
+                    {certificate.file.match(/\.(png|jpg|jpeg|webp)$/i) ? (
+                      <img
+                        src={certificate.file}
+                        alt={certificate.title}
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <div className="text-center">
+                        <FileText
+                          size={55}
+                          className="mx-auto text-violet-400"
+                        />
+                        <p className="mt-3 text-sm text-gray-400">
+                          Certificate Document
+                        </p>
+                      </div>
+                    )}
+
+                  </div>
+
+                  <div className="p-6">
+
+                    <div className="mb-3 flex items-center gap-2 text-violet-400">
+                      <Award size={18} />
+                      <span className="text-xs font-semibold uppercase tracking-wider">
+                        Certificate
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg font-bold text-white">
+                      {certificate.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm text-gray-400">
+                      {certificate.issuer}
+                    </p>
+
+                    <p className="mt-1 text-sm text-gray-500">
+                      {certificate.date}
+                    </p>
+
+                    <a
+                      href={certificate.file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-500"
+                    >
+                      View Certificate
+                      <ExternalLink size={16} />
+                    </a>
+
+                  </div>
                 </div>
+              </Reveal>
+            ))}
 
-                <h3 className="text-xl font-semibold mb-2">
-                  {certificate.title}
-                </h3>
+          </div>
+        ) : (
+          <p className="text-center text-gray-400">
+            Certificates will be added soon.
+          </p>
+        )}
 
-                <p className="text-gray-400 text-sm mb-5">
-                  {certificate.organization}
-                </p>
-
-                <a
-                  href={certificate.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300"
-                >
-                  View Certificate
-                  <ExternalLink size={16} />
-                </a>
-
-              </div>
-            </div>
-          ))}
-
-        </div>
       </div>
     </section>
-    </Reveal>
   );
 }
+
+export default Achievement;
